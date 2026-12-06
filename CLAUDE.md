@@ -85,3 +85,10 @@ so keep `compressed_images: False` (bruce_slam `feature.yaml` default). The bag 
 `/rov_X/shutdown` message per robot near the end, which freezes that robot's SLAM node (intended).
 
 Env knobs: `PLAY_RATE`, `START_SEC`, `MAX_SEC`, `GRACE`, `OUT`, `LAUNCH_ARGS`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/jake3991__draco-slam:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/jake3991__draco-slam:demo osrr/jake3991__draco-slam:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
