@@ -95,7 +95,8 @@ descriptor exchange (ring keys) costs only ~9 KB, as the paper argues.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/jake3991__DRACo-SLAM
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/jake3991__DRACo-SLAM.git
+cd jake3991__DRACo-SLAM
 docker build --progress=plain -t osrr/jake3991__draco-slam:demo .
 mkdir -p data && docker run --rm -v $PWD/data:/data osrr/jake3991__draco-slam:demo \
     /catkin_ws/src/DRACo-SLAM/docker/fetch_sample_data.sh /data          # 3.27 GB
