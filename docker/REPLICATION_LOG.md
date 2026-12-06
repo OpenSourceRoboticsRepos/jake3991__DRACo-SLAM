@@ -4,23 +4,23 @@ year: 2022
 repo: jake3991__DRACo-SLAM
 url: https://github.com/jake3991/DRACo-SLAM
 commit: 7f0061b
-paper: DRACo-SLAM: Distributed Robust Acoustic Communication-efficient SLAM for Imaging Sonar Equipped Underwater Robot Teams
+paper: "DRACo-SLAM: Distributed Robust Acoustic Communication-efficient SLAM for Imaging Sonar Equipped Underwater Robot Teams"
 languages: Python (+ C++ pybind11 modules in the sonar-SLAM dependency)
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/demo_monitor.py, docker/fetch_sample_data.sh
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded sample_data_three_robot.bag (authors' Google Drive, 3.27 GB, 727 s, 3 robots)
 demo: upstream slam.launch (rviz off) runs 3 robots (dead reckoning + CFAR sonar features + multi-robot SLAM over simulated /common/* acoustic channel) on the full sample bag; monitor counts keyframes, inter-robot loop closures, merged partners and channel bytes
 run_command: docker build --progress=plain -t osrr/jake3991__draco-slam:demo . && docker run --rm -v $PWD/data:/data osrr/jake3991__draco-slam:demo /catkin_ws/src/DRACo-SLAM/docker/fetch_sample_data.sh /data && docker run --rm --name osrr_draco -e ROS_MASTER_URI=http://localhost:11358 -v $PWD/data:/data osrr/jake3991__draco-slam:demo
 result: success
-result_detail: full 727 s three-robot bag: every sonar ping processed (4398/4830/3636), 73/73/66 SLAM keyframes, 17 inter-robot loop closures (pairs 1->3, 3->1, 2->1), 9/3/11 inter-robot factors, each robot merged a partner trajectory; ~620 KB total on the simulated channel; RESULT: PASS
+result_detail: "full 727 s three-robot bag: every sonar ping processed (4398/4830/3636), 73/73/66 SLAM keyframes, 17 inter-robot loop closures (pairs 1->3, 3->1, 2->1), 9/3/11 inter-robot factors, each robot merged a partner trajectory; ~620 KB total on the simulated channel; RESULT: PASS"
 fixes: sonar-SLAM (bruce_slam) pinned 2143ae0 and Argonaut pinned 80feb5f fetched shallow by commit (full sonar-SLAM history very large); libpointmatcher built at the README-pinned d478ef2 on apt libnabo; bruce_slam -std=c++11 -> c++14 for PCL 1.10; bluerov_bridge added (bar30_depth depends on it); python-is-python3 for "#!/usr/bin/env python" node scripts; gtsam 4.1.1 pip wheel
 image_size: 4.52 GB
 build_minutes: 6
 work_minutes: 80
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
